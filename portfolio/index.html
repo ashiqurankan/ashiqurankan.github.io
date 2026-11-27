@@ -1,0 +1,1331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashiqur Rahman Ankan · Creative Portfolio</title>
+<meta name="description" content="Ashiqur Rahman Ankan: Creative Lead, Visual Designer and Photographer based in Dhaka, Bangladesh.">
+<meta property="og:title" content="Ashiqur Rahman Ankan · Creative Portfolio">
+<meta property="og:image" content="assets/dp.jpg">
+<style>
+  :root{
+    --bg:#111111; --bg-2:#181818; --line:#2a2a2a;
+    --text:#ffffff; --body:#e6e6e6; --muted:#8a8a8a; --dim:#5f5f5f;
+    --accent:#97bbea; --accent-2:#6f93c4; --result:#777777;
+    --card-dark:#3b3b3b; --card-light:#c9c9c9;
+    --max:90rem; --pad:clamp(1.25rem,4.5vw,4.5rem); --nav:4.4rem;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:clamp(15px,1.2vw,21px);scroll-behavior:smooth;scroll-padding-top:var(--nav)}
+  /* desktop: type scales with the screen's height as well as its width, so each section fits one view */
+  @media (min-width:961px){html{font-size:clamp(12px,min(1.2vw,2.05vh),21px)}}
+  body{background:var(--bg);color:var(--body);font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;font-size:1.15rem;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body.loading{overflow:hidden}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  button{font:inherit;color:inherit}
+  ::selection{background:var(--accent);color:#111}
+
+  /* film grain over everything */
+  body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation:grain 1s steps(6) infinite}
+  @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  .eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+  .kicker{font-size:.88rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--text)}
+  .label{font-size:.74rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+  .val{font-weight:700;color:var(--text)}
+  h1,h2,h3{color:var(--accent);font-weight:700;line-height:1.1;letter-spacing:-.01em}
+  h2{font-size:clamp(2.1rem,4vw,3.1rem)}
+  h3{font-size:clamp(1.65rem,2.8vw,2.35rem)}
+  .rule{height:2px;border:0;background:linear-gradient(90deg,var(--accent) 0%,#4a5a70 45%,#3a3a3a 100%);transform-origin:left;transform:scaleX(0);transition:transform 1.2s var(--ease) .2s}
+  .in .rule,.rule.in{transform:scaleX(1)}
+
+  /* ---------- loader ---------- */
+  .loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 var(--pad);transition:transform 1s cubic-bezier(.77,0,.18,1)}
+  .loader.done{transform:translateY(-100%)}
+  .loader .ln{overflow:hidden}
+  .loader .ln span{display:block;font-size:clamp(2.6rem,8vw,7rem);font-weight:700;color:var(--accent);line-height:1.05;transform:translateY(110%);animation:up .9s var(--ease) forwards}
+  .loader .ln:nth-child(2) span{animation-delay:.12s}
+  .loader .bar{width:min(30rem,70vw);height:2px;background:#262626;margin-top:2rem;overflow:hidden}
+  .loader .bar i{display:block;height:100%;background:var(--accent);transform-origin:left;animation:load 1.3s var(--ease) forwards}
+  .loader .count{margin-top:.8rem}
+  @keyframes up{to{transform:none}}
+  @keyframes load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+  /* ---------- cursor ---------- */
+  .cursor,.cursor-dot{position:fixed;top:0;left:0;pointer-events:none;z-index:95;border-radius:50%;transform:translate(-50%,-50%);display:none}
+  .cursor{width:2.2rem;height:2.2rem;border:1.5px solid var(--accent);transition:width .25s,height .25s,background .25s,border-color .25s}
+  .cursor-dot{width:.35rem;height:.35rem;background:var(--accent)}
+  .cursor.big{width:4.8rem;height:4.8rem;background:rgba(151,187,234,.12)}
+  @media (hover:hover) and (pointer:fine){.cursor,.cursor-dot{display:block}}
+
+  /* ---------- nav ---------- */
+  .progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:60;background:linear-gradient(90deg,var(--accent),#c9dcf5);transform-origin:left;transform:scaleX(0)}
+  nav{position:sticky;top:0;z-index:50;background:rgba(17,17,17,.82);backdrop-filter:blur(.7rem);-webkit-backdrop-filter:blur(.7rem);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--nav);gap:1.4rem}
+  .brand{font-size:.8rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--text);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:.8rem}
+  .brand i{width:.55rem;height:.55rem;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(151,187,234,.6);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 .7rem rgba(151,187,234,0)}100%{box-shadow:0 0 0 0 rgba(151,187,234,0)}}
+  .links{display:flex;gap:1.8rem;list-style:none}
+  .links a{position:relative;font-size:.74rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;padding:.3rem 0}
+  .links a::after{content:"";position:absolute;left:0;right:.26em;bottom:-.1rem;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+  .links a:hover,.links a.on{color:var(--accent)}
+  .links a:hover::after,.links a.on::after{transform:scaleX(1);transform-origin:left}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);font-weight:700;font-size:.74rem;letter-spacing:.25em;padding:.6rem .8rem;cursor:pointer;text-transform:uppercase}
+
+  /* ---------- section frame ---------- */
+  section{position:relative;padding:clamp(5rem,10vw,8.25rem) 0;border-bottom:1px solid var(--line)}
+  .slide-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:clamp(2.5rem,5vw,3.85rem)}
+  .slide-head .eyebrow:last-child{font-variant-numeric:tabular-nums}
+  .grid-2{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2.2rem,5vw,4.4rem);align-items:start}
+  /* sticky headline + sub-headline for the length of its section */
+  section:not(.hero) .grid-2 > .stick{position:sticky;top:calc(var(--nav) + 2rem);align-self:start}
+  .lede{color:var(--body);margin-top:1.25rem;max-width:42ch}
+  .note{color:var(--muted);font-size:.95rem;margin-top:1.5rem;max-width:42ch}
+  h2.u{position:relative;padding-bottom:.9rem}
+  h2.u::after{content:"";position:absolute;left:0;bottom:0;width:3.5rem;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease) .35s}
+  .in h2.u::after,h2.u.in::after{transform:scaleX(1)}
+
+  /* split-text: words rise from a mask */
+  .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+  .split .w > span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease);transition-delay:calc(var(--i) * 55ms)}
+  .split.in .w > span{transform:none}
+
+  /* ---------- hero ---------- */
+  .hero{min-height:calc(100vh - var(--nav));display:flex;align-items:center;padding:clamp(1.5rem,4vh,3rem) 0;overflow:hidden;--mx:70%;--my:40%}
+  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(38rem 30rem at var(--mx) var(--my),rgba(151,187,234,.16),transparent 65%);transition:background .2s}
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:4.5rem 4.5rem;-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 70% 40%,#000 0%,transparent 70%)}
+  .hero .wrap{position:relative;z-index:1;width:100%}
+  .hero .grid-2{grid-template-columns:7fr 4fr;align-items:center}
+  .hero h1{font-size:clamp(2.6rem,min(5.3vw,10vh),6.8rem);margin:clamp(.8rem,2.4vh,1.8rem) 0 clamp(.7rem,2vh,1.4rem);line-height:1.02}
+  .hero .roles{font-size:clamp(1.15rem,1.8vw,1.5rem);color:var(--text);min-height:1.6em}
+  .hero .roles b{font-weight:400;transition:color .5s}
+  .hero .roles b.hot{color:var(--accent)}
+  .hero .roles span{color:var(--dim);padding:0 .55rem}
+  .hero .rule{margin:clamp(1.2rem,3.4vh,2.6rem) 0 clamp(1rem,2.6vh,1.8rem);max-width:38rem}
+  .hero-meta{display:grid;grid-template-columns:repeat(2,minmax(0,15rem));gap:clamp(.9rem,2.4vh,1.5rem) 2.2rem}
+  .cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:clamp(1.4rem,4vh,2.75rem)}
+  .btn{position:relative;display:inline-flex;align-items:center;gap:.7rem;padding:1rem 1.5rem;font-size:.8rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;text-decoration:none;border:1.5px solid var(--accent);overflow:hidden;transition:color .35s,transform .25s var(--ease)}
+  .btn::before{content:"";position:absolute;inset:0;background:var(--accent);transform:translateY(101%);transition:transform .45s var(--ease);z-index:-1}
+  .btn{isolation:isolate}
+  .btn.solid{background:var(--accent);color:#111}
+  .btn.solid::before{background:#fff}
+  .btn.ghost{color:var(--accent)}
+  .btn:hover::before{transform:none}
+  .btn.ghost:hover{color:#111}
+  .btn .arr{transition:transform .35s var(--ease)}
+  .btn:hover .arr{transform:translateX(.3rem)}
+
+  .photo-wrap{position:relative;justify-self:end;height:min(calc(100vh - var(--nav) - 2*clamp(1.5rem,4vh,3rem) - 2rem),46rem);aspect-ratio:3/4;max-width:100%;perspective:70rem}
+  .photo-wrap::before{content:"";position:absolute;inset:0;border:1.5px solid var(--accent);transform:translate(1.1rem,1.1rem);transition:transform .6s var(--ease)}
+  .photo-wrap:hover::before{transform:translate(1.6rem,1.6rem)}
+  .hero-photo{position:relative;width:100%;height:100%;border:1.5px solid #dfe9f7;overflow:hidden;background:#000;transform-style:preserve-3d;transition:transform .5s var(--ease);clip-path:inset(100% 0 0 0);}
+  .hero-photo.in{animation:wipe 1.4s var(--ease) forwards}
+  @keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 72%;transform:scale(1.15);transition:transform 1.8s var(--ease)}
+  .hero-photo.in img{transform:scale(1.04)}
+  .hero-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:1rem 1.1rem;background:linear-gradient(transparent,rgba(0,0,0,.75));font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:#e6eef8;font-weight:700}
+  .scroll-hint{position:absolute;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.5rem}
+  .scroll-hint i{width:1px;height:2.6rem;background:linear-gradient(var(--accent),transparent);animation:drip 1.8s var(--ease) infinite;transform-origin:top}
+  @keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+
+  /* ---------- reveal & stagger ---------- */
+  .reveal{opacity:0;transform:translateY(1.6rem);transition:opacity .9s ease,transform .9s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .stagger > *{opacity:0;transform:translateY(1.6rem);transition:opacity .7s ease,transform .8s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
+  .stagger.in > *{opacity:1;transform:none}
+
+  /* ---------- about ---------- */
+  .about-photo{margin-top:2rem;border:1.5px solid #dfe9f7;overflow:hidden;aspect-ratio:4/5;max-width:22rem;position:relative}
+  .about-photo img{width:100%;height:115%;object-fit:cover;object-position:center 25%;will-change:transform}
+  .prose p+p{margin-top:1.1rem}
+  .prose .big{font-size:clamp(1.35rem,2vw,1.75rem);color:var(--text);font-weight:700;line-height:1.35}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1.65rem 1.9rem;margin-top:2.3rem;padding-top:1.9rem;position:relative}
+  .facts::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),#4a5a70 45%,#3a3a3a)}
+
+  /* ---------- skills ---------- */
+  .skill{padding:1.25rem 0;border-bottom:1px solid var(--line);transition:padding-left .4s var(--ease)}
+  .skill:hover{padding-left:.6rem}
+  .skill:first-child{padding-top:0}
+  .skill-top{display:flex;justify-content:space-between;gap:1.1rem;align-items:baseline}
+  .skill-top b{color:var(--text);font-size:1.25rem}
+  .skill-top .pct{font-variant-numeric:tabular-nums}
+  .bar{height:.45rem;background:#262626;margin:.8rem 0 .6rem;position:relative;overflow:hidden}
+  .bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0;transition:width 1.4s var(--ease);transition-delay:calc(var(--i,0) * 120ms + .2s)}
+  .bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:shine 2.8s 1.6s infinite}
+  @keyframes shine{60%,100%{transform:translateX(100%)}}
+  .in .bar i{width:var(--w)}
+  .skill p{font-size:.95rem;color:var(--muted)}
+
+  /* ---------- toolkit ---------- */
+  .tools{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+  .tool{padding:1.8rem 1.65rem;border:1.5px solid var(--accent);position:relative;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s}
+  .tool:hover{transform:translateY(-.4rem);box-shadow:0 1.2rem 2.4rem -1.2rem rgba(151,187,234,.45)}
+  .tool.dark{background:var(--card-dark);color:var(--text)}
+  .tool.light{background:var(--card-light);color:#1a1a1a}
+  .tool .num{font-weight:700;font-size:.85rem;letter-spacing:.2em}
+  .tool .kicker{margin:.6rem 0 1rem;font-size:.85rem;color:inherit}
+  .tool ul{list-style:none}
+  .tool li{padding:.2rem 0;font-size:1.02rem}
+  .tool .big-n{position:absolute;right:-.5rem;bottom:-2.2rem;font-size:8rem;font-weight:700;line-height:1;opacity:.08;transition:transform .6s var(--ease)}
+  .tool:hover .big-n{transform:translateY(-1rem) rotate(-6deg)}
+
+  /* ---------- big section dividers ---------- */
+  .divider{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,5vw,4.4rem);align-items:center;min-height:min(70vh,40rem)}
+  .divider .num{font-size:clamp(8rem,20vw,17rem);font-weight:700;line-height:.8;color:transparent;-webkit-text-stroke:2px #3a3a3a;
+    background:linear-gradient(var(--accent),var(--accent)) no-repeat bottom/100% 0;-webkit-background-clip:text;background-clip:text;transition:background-size 1.6s var(--ease) .3s}
+  .divider.in .num{background-size:100% 100%}
+  .divider h2{font-size:clamp(2.6rem,5.4vw,4.6rem);text-transform:uppercase;line-height:1.02}
+  .divider h2.mixed{text-transform:none}
+
+  /* ---------- projects ---------- */
+  .project{padding:clamp(3.85rem,8vw,6.6rem) 0;border-top:1px solid var(--line)}
+  .project .grid-2{grid-template-columns:5fr 7fr}
+  .project h3{margin:1.1rem 0 0}
+  .project .rule{margin:2.3rem 0 1.65rem}
+  .project .pno{display:flex;align-items:center;gap:1rem}
+  .project .pno b{color:var(--accent);font-size:.8rem;letter-spacing:.2em}
+  .meta{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 1.65rem}
+  .brief p{margin-top:.3rem}
+  .gallery{display:grid;gap:.7rem}
+  .gallery.g3{grid-template-columns:repeat(3,1fr)}
+  .gallery.g2{grid-template-columns:repeat(2,1fr)}
+  .gallery.g1{grid-template-columns:1fr}
+  .shot{position:relative;display:block;overflow:hidden;border:1.5px solid #34414f;background:#0b0b0b;cursor:zoom-in;padding:0;transition:border-color .3s}
+  .shot:hover{border-color:var(--accent)}
+  .shot img{width:100%;height:100%;object-fit:cover;aspect-ratio:var(--ar,1/1);transition:transform 1s var(--ease),filter .6s;filter:saturate(.95)}
+  .shot:hover img{transform:scale(1.07);filter:saturate(1.1)}
+  .shot::after{content:"";position:absolute;inset:0;background:var(--bg);transform-origin:top;transition:transform 1.1s var(--ease);transition-delay:calc(var(--i,0) * 140ms)}
+  .gallery.in .shot::after{transform:scaleY(0)}
+  .shot span{position:absolute;left:.7rem;bottom:.7rem;font-size:.62rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#fff;background:rgba(17,17,17,.75);padding:.35rem .55rem;opacity:0;transform:translateY(.4rem);transition:.35s var(--ease)}
+  .shot:hover span{opacity:1;transform:none}
+  .shot.wide img{aspect-ratio:2.85/1;border:0}
+  .shot.wide{border-color:#dfe9f7}
+  .did{margin-top:1.8rem}
+  .did ul{margin:.8rem 0 0 1.35rem}
+  .did li{margin:.55rem 0;color:var(--text)}
+  .did li::marker{color:var(--accent)}
+  .result{margin-top:1.65rem;background:var(--result);border:1.5px solid var(--accent);padding:1.1rem 1.5rem;position:relative;overflow:hidden}
+  .result::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);transform:translateX(-100%);transition:transform 1.1s var(--ease)}
+  .result:hover::before{transform:translateX(100%)}
+  .result .label{color:#a5a5a5;margin-bottom:.4rem}
+  .result p{color:#111;font-weight:700;font-size:1.15rem}
+  .result a{color:#111}
+
+  /* ---------- numbers ---------- */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem}
+  .stat{--x:50%;--y:50%;position:relative;background:var(--card-light);color:#111;padding:1.6rem 1.4rem;min-height:13rem;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .5s var(--ease)}
+  .stat::before{content:"";position:absolute;inset:0;background:radial-gradient(14rem circle at var(--x) var(--y),rgba(151,187,234,.85),transparent 60%);opacity:0;transition:opacity .35s}
+  .stat:hover::before{opacity:1}
+  .stat:hover{transform:translateY(-.35rem)}
+  .stat > *{position:relative}
+  .stat b{font-size:clamp(2.75rem,5vw,4rem);line-height:1;font-variant-numeric:tabular-nums}
+  .stat .label{color:#333;margin:0}
+
+  /* ---------- steps / timeline ---------- */
+  .steps{list-style:none;position:relative}
+  .steps li{display:grid;grid-template-columns:3.85rem 1fr;gap:.4rem 1.25rem;padding:1.25rem 0;border-top:1px solid var(--line);transition:background .35s}
+  .steps li:last-child{border-bottom:1px solid var(--line)}
+  .steps li:hover{background:linear-gradient(90deg,rgba(151,187,234,.07),transparent)}
+  .steps .n{color:var(--accent);font-weight:700;font-size:1.4rem;transition:transform .4s var(--ease)}
+  .steps li:hover .n{transform:translateX(.35rem)}
+  .steps .kicker{font-size:.88rem}
+  .steps p{grid-column:2;color:var(--muted);font-size:1.05rem}
+  .timeline{padding-left:1.6rem}
+  .timeline::before,.timeline .fill{content:"";position:absolute;left:0;top:0;width:2px;height:100%;background:#2a2a2a}
+  .timeline .fill{background:linear-gradient(var(--accent),var(--accent-2));height:0;transition:height .15s linear}
+  .timeline li{grid-template-columns:10.3rem 1fr;position:relative;border-top:0;border-bottom:1px solid var(--line)}
+  .timeline li:last-child{border-bottom:1px solid var(--line)}
+  .timeline li::before{content:"";position:absolute;left:-1.95rem;top:1.55rem;width:.75rem;height:.75rem;border-radius:50%;background:var(--bg);border:2px solid #444;transition:.4s}
+  .timeline li.lit::before{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 .3rem rgba(151,187,234,.18)}
+  .timeline .when{color:var(--muted);font-size:.95rem;font-weight:700;padding-top:.15rem}
+  .timeline .what{color:var(--text);font-weight:700;font-size:1.25rem}
+  .timeline p{color:var(--muted)}
+
+  /* ---------- testimonials ---------- */
+  .quotes{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2.6rem}
+  .q{position:relative;padding:2.4rem 2.2rem 2rem;border:1.5px solid var(--accent);transition:transform .6s var(--ease),box-shadow .6s;transform-style:preserve-3d}
+  .q.dark{background:#333;color:var(--body)}
+  .q.light{background:var(--card-light);color:#222}
+  .q:hover{box-shadow:0 1.6rem 3rem -1.6rem rgba(151,187,234,.5)}
+  .q .mark{font-size:4.5rem;line-height:.6;font-weight:700;font-family:Georgia,serif;display:block;height:2.4rem}
+  .q.dark .mark{color:var(--accent)}
+  .q blockquote{font-style:italic;font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.5}
+  .q cite{display:block;margin-top:1.6rem;font-style:normal;font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+
+  /* ---------- why ---------- */
+  .why li{grid-template-columns:3.85rem 1fr}
+
+  /* ---------- contact ---------- */
+  .contact h2{font-size:clamp(2.6rem,5.6vw,4.8rem);line-height:1.04}
+  .contact-list{list-style:none}
+  .contact-list li{border-bottom:1px solid var(--line)}
+  .contact-list li:first-child{border-top:1px solid var(--line)}
+  .contact-list a{display:grid;grid-template-columns:6.6rem 1fr auto;gap:1.25rem;align-items:center;padding:1.25rem 0;text-decoration:none;position:relative;overflow:hidden}
+  .contact-list a::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(151,187,234,.14),transparent);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+  .contact-list a:hover::before{transform:none}
+  .contact-list .label{margin:0;position:relative}
+  .contact-list .v{color:var(--text);font-weight:700;font-size:clamp(1.1rem,1.8vw,1.4rem);word-break:break-word;position:relative;transition:color .3s,transform .4s var(--ease)}
+  .contact-list a:hover .v{color:var(--accent);transform:translateX(.5rem)}
+  .contact-list .go{position:relative;color:var(--accent);font-size:1.3rem;transition:transform .4s var(--ease)}
+  .contact-list a:hover .go{transform:rotate(-45deg)}
+  .copied{font-size:.7rem;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;margin-left:.6rem;opacity:0;transition:opacity .3s}
+  .copied.on{opacity:1}
+
+  footer{padding:1.9rem 0 2.75rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:1.1rem;flex-wrap:wrap}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--accent)}
+
+  /* ---------- lightbox ---------- */
+  .lb{position:fixed;inset:0;z-index:98;background:rgba(10,10,10,.94);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .35s}
+  .lb.on{opacity:1;pointer-events:auto}
+  .lb img{max-width:min(92vw,80rem);max-height:82vh;object-fit:contain;border:1.5px solid #dfe9f7;transform:scale(.94);transition:transform .45s var(--ease)}
+  .lb.on img{transform:none}
+  .lb .cap{position:absolute;left:var(--pad);bottom:1.6rem}
+  .lb .ctr{position:absolute;right:var(--pad);bottom:1.6rem}
+  .lb button{position:absolute;background:none;border:1.5px solid var(--line);width:3.2rem;height:3.2rem;cursor:pointer;color:var(--text);font-size:1.2rem;transition:border-color .3s,color .3s}
+  .lb button:hover{border-color:var(--accent);color:var(--accent)}
+  .lb .x{top:1.4rem;right:var(--pad)}
+  .lb .prev{left:var(--pad);top:50%;transform:translateY(-50%)}
+  .lb .next{right:var(--pad);top:50%;transform:translateY(-50%)}
+
+
+  /* ---------- sideways sections (01 & 02) ---------- */
+  .hsec{padding:clamp(3.2rem,6vw,5rem) 0}
+  .hbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.2rem}
+  .hbar .ttl{color:var(--accent)}
+  .hbar .sep{color:var(--dim)}
+  .hctl{display:flex;align-items:center;gap:.7rem}
+  .hcount{font-variant-numeric:tabular-nums;margin-right:.4rem}
+  .hcount b{color:var(--text)}
+  .hbtn{width:3rem;height:3rem;border:1.5px solid var(--line);background:none;cursor:pointer;font-size:1.1rem;color:var(--text);transition:border-color .3s,color .3s,background .3s,opacity .3s}
+  .hbtn:hover:not(:disabled){border-color:var(--accent);color:#111;background:var(--accent)}
+  .hbtn:disabled{opacity:.25;cursor:default}
+  .hbtn.next.nudge{animation:nudge 1.6s var(--ease) infinite;border-color:var(--accent);color:var(--accent)}
+  @keyframes nudge{0%,100%{transform:none}50%{transform:translateX(.35rem)}}
+  .htrack{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:auto;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab;outline:none}
+  .htrack::-webkit-scrollbar{display:none}
+  .htrack:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
+  .htrack.moving{scroll-snap-type:none}
+  .htrack.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;user-select:none}
+  .htrack.drag *{pointer-events:none}
+  .slide{flex:0 0 100%;min-width:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;padding:1.2rem 0 1.6rem}
+  .slide > .wrap{width:100%}
+  .slide.project{border-top:0}
+  .slide.intro .divider{min-height:min(62vh,36rem)}
+  .hprog{height:2px;background:#262626;margin-top:1.2rem;overflow:hidden}
+  .hprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#c9dcf5);transition:width .35s var(--ease)}
+  .toc{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.8rem 0 2rem}
+  .toc button{background:none;border:1px solid var(--line);padding:.6rem .95rem;color:var(--body);cursor:pointer;font-size:.92rem;display:flex;gap:.6rem;align-items:center;transition:border-color .3s,color .3s,transform .3s var(--ease)}
+  .toc button span{color:var(--accent);font-weight:700;font-size:.72rem;letter-spacing:.15em}
+  .toc button:hover{border-color:var(--accent);color:#fff;transform:translateY(-.15rem)}
+  .project.solo{border-top:0;padding:0}
+
+
+  /* slides fit one screen; slider title bar stays pinned */
+  .hsec{padding:clamp(1.2rem,3vh,2.4rem) 0}
+  .hbar{position:sticky;top:var(--nav);z-index:6;padding-top:.75rem;padding-bottom:.75rem;margin-bottom:.3rem;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
+  .slide{padding:.4rem 0 .8rem;align-items:flex-start}
+  .slide .grid-2{gap:clamp(1.6rem,4vw,3.6rem);align-items:start}
+  .slide h2{font-size:clamp(1.8rem,3vw,2.6rem)}
+  .slide h3{font-size:clamp(1.45rem,2.2vw,2rem);margin-top:.5rem}
+  .slide .pno + .kicker{margin-top:.9rem!important}
+  .slide .rule{margin:1.1rem 0 .95rem}
+  .slide .meta{gap:.75rem 1.4rem}
+  .slide .brief p,.slide .lede{font-size:1rem}
+  .slide .lede{margin-top:.8rem}
+  .slide .gallery .shot img{max-height:min(30vh,17rem)}
+  .slide .did{margin-top:1rem}
+  .slide .did ul{margin-top:.5rem}
+  .slide .did li{margin:.3rem 0;font-size:.97rem;line-height:1.45}
+  .slide .result{margin-top:.95rem;padding:.75rem 1.15rem}
+  .slide .result p{font-size:1rem}
+  .slide .steps{display:grid;grid-template-columns:1fr 1fr;column-gap:2.2rem}
+  .slide .steps li{padding:.85rem 0;border-top:1px solid var(--line);border-bottom:0}
+  .slide .steps li:last-child{border-bottom:0}
+  .slide .steps p{font-size:.95rem;line-height:1.45}
+  .slide .steps .n{font-size:1.15rem}
+  .slide > .grid-2 > div:first-child h2.u{margin-top:.3rem}
+  .slide.intro .divider{min-height:min(58vh,32rem)}
+  .divider.solo{grid-template-columns:minmax(0,46rem)}
+  .divider.solo h2{font-size:clamp(2.8rem,6vw,5.2rem)}
+
+  @media (min-width:961px) and (max-height:800px){
+    .slide .gallery .shot img{max-height:24vh}
+    .slide h3{font-size:clamp(1.3rem,2vw,1.7rem)}
+    .slide .rule{margin:.8rem 0 .7rem}
+    .slide .did li{font-size:.92rem;margin:.2rem 0}
+    .slide .steps li{padding:.6rem 0}
+    .slide .steps p{font-size:.9rem}
+    .slide .meta .val{font-size:.95rem}
+  }
+
+  /* poster fan on the Selected work intro */
+  .fan{position:relative;height:min(48vh,25rem);background:none;border:0;padding:0;cursor:pointer;display:block;width:100%}
+  .fan img{position:absolute;left:27%;top:4%;width:46%;aspect-ratio:1/1;object-fit:cover;border:1.5px solid #dfe9f7;box-shadow:0 1.6rem 3rem -1rem rgba(0,0,0,.8);transition:transform .8s var(--ease),filter .5s}
+  .fan img:nth-child(1){transform:translateX(-62%) rotate(-11deg) scale(.92);filter:brightness(.75)}
+  .fan img:nth-child(2){transform:translateX(62%) rotate(11deg) scale(.92);filter:brightness(.75)}
+  .fan img:nth-child(3){transform:translateY(-3%);z-index:2}
+  .divider:not(.in) .fan img{transform:none}
+  .fan:hover img:nth-child(1){transform:translateX(-78%) rotate(-15deg) scale(.95);filter:none}
+  .fan:hover img:nth-child(2){transform:translateX(78%) rotate(15deg) scale(.95);filter:none}
+  .fan:hover img:nth-child(3){transform:translateY(-7%) scale(1.04)}
+
+  /* discipline tags */
+  .tags{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
+  .tags li{border:1px solid #34414f;padding:.45rem .8rem;font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);transition:background .3s,color .3s,border-color .3s}
+  .tags li:hover{background:var(--accent);color:#111;border-color:var(--accent)}
+
+
+  /* ---------- one section = one screen (desktop) ---------- */
+  @media (min-width:961px){
+    html:not(.glide){scroll-snap-type:y mandatory}
+    main > section{height:calc(100vh - var(--nav));min-height:0;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:clamp(1rem,3.5vh,2.6rem) 0;overflow:hidden}
+    main > section > .wrap{width:100%}
+    footer{scroll-snap-align:end}
+    .slide-head{margin-bottom:clamp(1rem,3.2vh,2.4rem)}
+    section:not(.hero) .grid-2 > .stick{position:static}
+    .hsec{justify-content:flex-start}
+    .hsec .htrack{flex:1;min-height:0}
+    .hsec .slide{align-items:center}
+    .hbar{position:static;box-shadow:none;clip-path:none}
+    .hprog{margin-top:.6rem}
+    #experience .grid-2{grid-template-columns:4fr 8fr}
+    #experience .timeline li{padding:.7rem 0;grid-template-columns:9rem 1fr}
+    #experience .timeline li::before{top:1rem}
+    #experience .timeline .what{font-size:1.1rem}
+    #experience .timeline p{font-size:.92rem;line-height:1.4}
+    #skills .skill{padding:.7rem 0}
+    #skills .skill:first-child{padding-top:0}
+    #skills .bar{margin:.45rem 0 .35rem}
+    #skills .skill-top b{font-size:1.1rem}
+    #skills .skill p{font-size:.88rem;line-height:1.4}
+  }
+
+
+  /* ---------- smooth glide between sections (desktop) ---------- */
+  html.glide{scroll-behavior:auto}
+  @media (min-width:961px){
+    html.glide main > section > *{transition:opacity .9s var(--ease),transform 1s var(--ease)}
+    html.glide main > section:not(.current) > *{opacity:.25;transform:scale(.965)}
+  }
+  .dots{position:fixed;right:clamp(.6rem,1.4vw,1.4rem);top:50%;transform:translateY(-50%);z-index:40;display:none;flex-direction:column;gap:.55rem}
+  html.glide .dots{display:flex}
+  .dots button{position:relative;width:.5rem;height:.5rem;padding:0;border:0;border-radius:1rem;background:#4a4a4a;cursor:pointer;transition:height .5s var(--ease),background .4s}
+  .dots button::before{content:"";position:absolute;inset:-.4rem -.6rem}
+  .dots button.on{height:1.6rem;background:var(--accent)}
+  .dots button:hover{background:#c9dcf5}
+  .dots span{position:absolute;right:1.2rem;top:50%;transform:translate(.4rem,-50%);white-space:nowrap;font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);background:rgba(17,17,17,.9);padding:.3rem .55rem;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease)}
+  .dots button:hover span{opacity:1;transform:translate(0,-50%)}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:960px){
+    .grid-2,.hero .grid-2,.project .grid-2,.divider{grid-template-columns:1fr}
+    section:not(.hero) .grid-2 > .stick{position:static}
+    .photo-wrap{height:auto;width:min(100%,26rem);justify-self:start;order:-1;margin-bottom:1rem}
+      .scroll-hint{display:none}
+    .hbar .eyebrow:first-child .sep,.hbar .eyebrow:first-child .ttl{display:none}
+    .slide.intro .divider{min-height:0}
+    .slide .steps{grid-template-columns:1fr}
+    .fan{height:min(42vh,16rem);margin-bottom:.5rem}
+    .links{display:none;position:absolute;top:var(--nav);left:0;right:0;flex-direction:column;gap:0;background:#111;border-bottom:1px solid var(--line);padding:.55rem var(--pad) 1.1rem}
+    .links.open{display:flex}
+    .links a{display:block;padding:.8rem 0}
+    .menu-btn{display:block}
+    .quotes{grid-template-columns:1fr}
+    .divider{min-height:0}
+    .about-photo{max-width:18rem}
+  }
+  @media (max-width:600px){
+    body{font-size:1.08rem}
+    .facts{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat{min-height:10rem}
+    .tools{grid-template-columns:1fr}
+    .gallery.g3{gap:.4rem}
+    .timeline li{grid-template-columns:1fr}
+    .timeline p,.steps p{grid-column:1/-1}
+    .contact-list a{grid-template-columns:1fr auto;gap:.3rem 1rem}
+    .contact-list .label{grid-column:1/-1}
+    .slide-head .eyebrow:last-child{display:none}
+    .q{padding:2rem 1.5rem 1.6rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+    .reveal,.stagger > *,.split .w > span{opacity:1!important;transform:none!important}
+    .hero-photo{clip-path:none}
+    .shot::after{display:none}
+    .loader{display:none}
+    .rule,h2.u::after{transform:none}
+    .bar i{width:var(--w)}
+    .divider .num{background-size:100% 100%}
+  }
+</style>
+</head>
+<body class="loading">
+
+<div class="loader" aria-hidden="true">
+  <div class="ln"><span>Ashiqur Rahman</span></div>
+  <div class="ln"><span>Ankan</span></div>
+  <div class="bar"><i></i></div>
+  <p class="eyebrow count">Creative Portfolio · 2026</p>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div><div class="cursor-dot" aria-hidden="true"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i>Ashiqur Rahman Ankan</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul class="links" id="links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#photography">Photography</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap grid-2">
+    <div>
+      <p class="eyebrow reveal">Creative Portfolio · 2026</p>
+      <h1 class="split">Ashiqur Rahman<br>Ankan</h1>
+      <p class="roles reveal" id="roles"><b>Creative Lead</b><span>·</span><b>Visual Designer</b><span>·</span><b>Photographer</b></p>
+      <hr class="rule reveal">
+      <div class="hero-meta stagger">
+        <div><p class="label">Based in</p><p class="val">Dhaka, Bangladesh</p></div>
+        <div><p class="label">Currently</p><p class="val">Director, Creative · BUIGC</p></div>
+        <div><p class="label">Experience</p><p class="val">6+ years</p></div>
+        <div><p class="label">Studying</p><p class="val">BSc CSE, BRAC Univ.</p></div>
+      </div>
+      <div class="cta reveal">
+        <a class="btn solid magnetic" href="#work">View selected work <span class="arr">→</span></a>
+        <a class="btn ghost magnetic" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="photo-wrap">
+      <figure class="hero-photo" id="heroPhoto">
+        <img src="assets/dp.jpg" alt="Ashiqur Rahman Ankan sitting on a rock above green hills and a wide blue sky">
+        <figcaption>Ashiqur Rahman Ankan · Dhaka</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span class="eyebrow">Scroll</span><i></i></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="slide-head reveal"><p class="eyebrow">About me</p><p class="eyebrow">01</p></div>
+    <div class="grid-2">
+      <div class="stick">
+        <h2 class="u split">About me</h2>
+        <div class="about-photo reveal"><img src="assets/about.jpg" alt="Ankan in a green t-shirt against a clear blue sky" data-parallax="0.12"></div>
+      </div>
+      <div class="prose">
+        <p class="big split">I turn real moments into content people stop for, share and remember.</p>
+        <div class="reveal">
+          <p style="margin-top:1.4rem">I am a BSc Computer Science and Engineering student at BRAC University, based in Dhaka. I spent six years at Mirzapur Cadet College, where I competed in athletics and sport and served as House Cultural Prefect. That is where I learned discipline, punctuality and teamwork, and where I first started documenting the events around me.</p>
+          <p>Today I am Director of the Creative Department at BUIGC, Design Lead at AYAD'S and an independent designer with about 30 projects for 15+ clients. I also bring a national debater's discipline in research and fact-checking (Team Champion, BTV Bangla Debate Competition 2023).</p>
+        </div>
+        <div class="facts stagger">
+          <div><p class="label">Based in</p><p class="val">Dhaka, Bangladesh</p></div>
+          <div><p class="label">Languages</p><p class="val">Bangla · English</p></div>
+          <div><p class="label">Education</p><p class="val">BSc CSE, BRAC Univ.</p></div>
+          <div><p class="label">Availability</p><p class="val">Flexible, event days</p></div>
+          <div><p class="label">Current role</p><p class="val">Director, Creative</p></div>
+          <div><p class="label">Experience</p><p class="val">6+ years</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="slide-head reveal"><p class="eyebrow">Experience &amp; education</p><p class="eyebrow">02</p></div>
+    <div class="grid-2">
+      <div class="stick">
+        <h2 class="u split">Where I have learned my craft</h2>
+        <p class="lede reveal">Open to internship, part-time, full-time and project-based roles: on-site, hybrid or remote.</p>
+      </div>
+      <ol class="steps timeline reveal">
+        <span class="fill" aria-hidden="true"></span>
+        <li><span class="when">2026 – Present</span><span class="what">Director, Creative Dept. — BUIGC</span><p>Lead ~30 creatives across branding, social media, video and photography for university sporting events.</p></li>
+        <li><span class="when">Dec 2025 – Present</span><span class="what">Design Lead — AYAD'S</span><p>Visual direction, product photography and the monthly content calendar for an online lifestyle brand.</p></li>
+        <li><span class="when">6+ years</span><span class="what">Freelance Designer &amp; Creative</span><p>About 30 projects for 15+ clients: posters, banners, jerseys, presentations and social content.</p></li>
+        <li><span class="when">Exp. 2028</span><span class="what">BSc CSE — BRAC University</span><p>Academic interests in human-computer interaction, web technologies and creative technology.</p></li>
+        <li><span class="when">SSC &amp; HSC</span><span class="what">Mirzapur Cadet College, Tangail</span><p>Six years of residential cadet training in discipline, punctuality and teamwork. House Cultural Prefect.</p></li>
+        <li><span class="when">2023</span><span class="what">Team Champion — BTV Bangla Debate</span><p>National televised debate win built on fast research, fact-checking and clear communication.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="slide-head reveal"><p class="eyebrow">Skills</p><p class="eyebrow">03</p></div>
+    <div class="grid-2">
+      <div class="stick">
+        <h2 class="u split">What I bring to the team</h2>
+        <p class="lede reveal">A multidisciplinary skill set, so one person can cover an idea from concept to published post.</p>
+        <ul class="tags stagger" aria-label="Disciplines">
+          <li>Graphic Design</li><li>Branding</li><li>Photography</li><li>Video &amp; Reels</li><li>Copywriting</li><li>Creative Direction</li><li>Web</li>
+        </ul>
+        <p class="note reveal">Bar lengths show relative strength across my skills.</p>
+      </div>
+      <div class="skills reveal">
+        <div class="skill"><div class="skill-top"><b>Graphic design &amp; brand identity</b><span class="label">Advanced</span></div><div class="bar"><i style="--w:96%;--i:0"></i></div><p>Event identities, logos, posters, social graphics, banners and signage</p></div>
+        <div class="skill"><div class="skill-top"><b>Creative direction &amp; team leadership</b><span class="label">Advanced</span></div><div class="bar"><i style="--w:92%;--i:1"></i></div><p>Leading ~30 creatives, concept development, review and quality control</p></div>
+        <div class="skill"><div class="skill-top"><b>Video, reels &amp; event recaps</b><span class="label">Advanced</span></div><div class="bar"><i style="--w:88%;--i:2"></i></div><p>Promotional videos, short-form reels, recaps and sponsor videos</p></div>
+        <div class="skill"><div class="skill-top"><b>Photography</b><span class="label">Proficient</span></div><div class="bar"><i style="--w:84%;--i:3"></i></div><p>Event and product photography, manual shooting, colour grading</p></div>
+        <div class="skill"><div class="skill-top"><b>Bilingual copywriting</b><span class="label">Professional</span></div><div class="bar"><i style="--w:88%;--i:4"></i></div><p>Captions, notices and announcements in Bangla and English</p></div>
+        <div class="skill"><div class="skill-top"><b>Data &amp; web</b><span class="label">Proficient</span></div><div class="bar"><i style="--w:78%;--i:5"></i></div><p>Google Sheets trackers, HTML, CSS, JavaScript, Python, UI/UX basics</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLKIT -->
+<section id="toolkit">
+  <div class="wrap">
+    <div class="slide-head reveal"><p class="eyebrow">Toolkit</p><p class="eyebrow">04</p></div>
+    <div class="grid-2">
+      <div class="stick">
+        <h2 class="u split">Tools I work with every day</h2>
+        <p class="lede reveal">The software is only the instrument. What matters is knowing which tool gets the job done fastest without lowering the standard.</p>
+        <p class="note reveal">Also: Bangla typing (Avro / Bijoy), Python and Java, responsive web design, and organised, searchable archives for event photos and videos.</p>
+      </div>
+      <div class="tools stagger">
+        <div class="tool dark tilt"><p class="num">01</p><p class="kicker">Design</p><ul><li>Adobe Photoshop</li><li>Adobe Illustrator</li><li>Figma</li><li>Canva</li></ul><span class="big-n">01</span></div>
+        <div class="tool light tilt"><p class="num">02</p><p class="kicker">Video &amp; Motion</p><ul><li>Adobe Premiere Pro</li><li>Adobe After Effects</li><li>CapCut</li><li>Filmora</li></ul><span class="big-n">02</span></div>
+        <div class="tool light tilt"><p class="num">03</p><p class="kicker">Photography</p><ul><li>Adobe Lightroom</li><li>Sony ZV-E10</li><li>Kit &amp; prime lenses</li><li>iPhone 12 Pro</li></ul><span class="big-n">03</span></div>
+        <div class="tool dark tilt"><p class="num">04</p><p class="kicker">Planning &amp; Data</p><ul><li>Google Sheets &amp; Forms</li><li>Google Docs &amp; Drive</li><li>MS Excel</li><li>HTML · CSS · JS</li></ul><span class="big-n">04</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 01 / WORK (scrolls sideways) -->
+<section id="work" class="hsec">
+  <div class="wrap hbar">
+    <p class="eyebrow">05 <span class="sep">·</span> Selected work <span class="sep">·</span> <span class="ttl">Overview</span></p>
+    <div class="hctl">
+      <span class="eyebrow hcount"><b>01</b> / 06</span>
+      <button class="hbtn prev" aria-label="Previous">←</button>
+      <button class="hbtn next" aria-label="Next">→</button>
+    </div>
+  </div>
+  <div class="htrack" tabindex="0" aria-label="Selected work. Scroll sideways to explore each project.">
+    <div class="slide intro" aria-roledescription="slide" aria-label="Overview">
+      <div class="wrap divider reveal">
+        <button class="fan" data-go="1" aria-label="Open the first project, Club Wars">
+          <img src="assets/clubwars-1.jpg" alt="" loading="lazy">
+          <img src="assets/smash-2.jpg" alt="" loading="lazy">
+          <img src="assets/spikefest-2.jpg" alt="" loading="lazy">
+        </button>
+        <div>
+          <h2 class="split">Selected work</h2>
+          <p class="lede">Selected projects that show how I think, not just what I made. Each one is told as brief, process and result.</p>
+          <div class="toc">
+            <button data-go="1"><span>01</span>Club Wars</button>
+            <button data-go="2"><span>02</span>Spike Fest</button>
+            <button data-go="3"><span>03</span>Smash &amp; Rising Star</button>
+            <button data-go="4"><span>04</span>AYAD'S</button>
+            <button data-go="5"><span>+</span>Digital &amp; web</button>
+          </div>
+          <button class="btn solid explore magnetic" data-go="1">Explore the work <span class="arr">→</span></button>
+        </div>
+      </div>
+    </div>
+    <article class="slide project" aria-roledescription="slide" aria-label="Project 01: Club Wars">
+      <div class="wrap grid-2">
+        <div>
+          <p class="eyebrow pno reveal">Selected work · <b>Project 01</b></p>
+          <p class="kicker reveal" style="margin-top:1.6rem">Concept, identity &amp; campaign</p>
+          <h3 class="split">Club Wars: Inter Club Indoor Games Tournament</h3>
+          <hr class="rule">
+          <div class="meta stagger">
+            <div><p class="label">Role</p><p class="val">Concept &amp; creative lead</p></div>
+            <div><p class="label">Org</p><p class="val">BUIGC</p></div>
+            <div><p class="label">Scope</p><p class="val">Digital + print</p></div>
+            <div><p class="label">Team</p><p class="val">BUIGC creatives</p></div>
+          </div>
+          <hr class="rule">
+          <div class="brief reveal"><p class="label">The brief</p><p>Create a brand-new, university-wide event that would get clubs competing against each other, and give it an identity strong enough to feel like a real tournament.</p></div>
+        </div>
+        <div>
+          <div class="gallery g3" data-group="Club Wars">
+            <button class="shot" style="--i:0"><img src="assets/clubwars-1.jpg" alt="Club Wars Legacy poster: club registration ongoing" loading="lazy"><span>Registration</span></button>
+            <button class="shot" style="--i:1"><img src="assets/clubwars-2.jpg" alt="Volleyball spike during Club Wars match" loading="lazy" style="object-position:40% center"><span>Event day</span></button>
+            <button class="shot" style="--i:2"><img src="assets/clubwars-3.jpg" alt="Club Wars Legacy team reveal graphic" loading="lazy"><span>Team reveal</span></button>
+          </div>
+          <div class="did reveal"><p class="label">What I did</p><ul>
+            <li><b>Concept:</b> originated the idea and theme, then built its storyline and promotional timeline.</li>
+            <li><b>Identity:</b> designed the logo, posters, social campaign, banners, signage and sponsor appreciation content.</li>
+            <li><b>Direction:</b> supervised the creative team's execution end to end, reviewing every deliverable before release.</li>
+          </ul></div>
+          <div class="result reveal"><p class="label">Result</p><p>A new event taken from idea to event day, with one consistent identity across every screen and surface.</p></div>
+        </div>
+      </div>
+    </article>
+    <article class="slide project" aria-roledescription="slide" aria-label="Project 02: Spike Fest">
+      <div class="wrap grid-2">
+        <div>
+          <p class="eyebrow pno reveal">Selected work · <b>Project 02</b></p>
+          <p class="kicker reveal" style="margin-top:1.6rem">Team registration &amp; event promotion</p>
+          <h3 class="split">Spike Fest: inter-university volleyball</h3>
+          <hr class="rule">
+          <div class="meta stagger">
+            <div><p class="label">Role</p><p class="val">Graphics designer</p></div>
+            <div><p class="label">Dates</p><p class="val">6–8 Dec 2026</p></div>
+            <div><p class="label">Venue</p><p class="val">MPH, BRAC Univ.</p></div>
+            <div><p class="label">Before</p><p class="val">Volunteer, 2025</p></div>
+          </div>
+          <hr class="rule">
+          <div class="brief reveal"><p class="label">The brief</p><p>Keep players, teams and fans updated throughout a three-day inter-university volleyball tournament, in line with the event's visual identity.</p></div>
+        </div>
+        <div>
+          <div class="gallery g3" data-group="Spike Fest">
+            <button class="shot" style="--i:0"><img src="assets/spikefest-2.jpg" alt="Spike Fest poster: team registration is going on" loading="lazy"><span>Registration</span></button>
+            <button class="shot" style="--i:1"><img src="assets/spikefest-1.jpg" alt="Spike Fest logo" loading="lazy" style="object-fit:contain"><span>Logo</span></button>
+            <button class="shot" style="--i:2"><img src="assets/spikefest-3.jpg" alt="Spike Fest partner announcement with Bangladesh Volleyball Federation" loading="lazy"><span>Partner</span></button>
+          </div>
+          <div class="did reveal"><p class="label">What I did</p><ul>
+            <li><b>2025 — Event Operations:</b> volunteered during the previous edition, assisting with match-day operations and guest coordination.</li>
+            <li><b>2026 — Pre-event:</b> designed team registration announcements, promotional graphics and tournament fixtures.</li>
+            <li><b>2026 — Creative Execution:</b> supporting the tournament's visual communication through consistent graphics and event-related content.</li>
+          </ul></div>
+          <div class="result reveal"><p class="label">Result</p><p>Team registration and the promotional designs for the tournament for marketing purposes.</p></div>
+        </div>
+      </div>
+    </article>
+    <article class="slide project" aria-roledescription="slide" aria-label="Project 03: Smash and Rising Star">
+      <div class="wrap grid-2">
+        <div>
+          <p class="eyebrow pno reveal">Selected work · <b>Project 03</b></p>
+          <p class="kicker reveal" style="margin-top:1.6rem">Full event campaigns</p>
+          <h3 class="split">Smash &amp; Rising Star: university sports events</h3>
+          <hr class="rule">
+          <div class="meta stagger">
+            <div><p class="label">Role</p><p class="val">Campaign design</p></div>
+            <div><p class="label">Org</p><p class="val">BUIGC</p></div>
+            <div><p class="label">Events</p><p class="val">2 tournaments</p></div>
+            <div><p class="label">Output</p><p class="val">Full campaigns</p></div>
+          </div>
+          <hr class="rule">
+          <div class="brief reveal"><p class="label">The brief</p><p>Promote two university sporting events from first announcement to final recap, while giving sponsors visibility that felt natural to a student audience.</p></div>
+        </div>
+        <div>
+          <div class="gallery g3" data-group="Smash &amp; Rising Star">
+            <button class="shot" style="--i:0"><img src="assets/smash-1.jpg" alt="Welcome, visit our booth poster" loading="lazy"><span>Booth</span></button>
+            <button class="shot" style="--i:1"><img src="assets/smash-3.jpg" alt="Smashflake event logo" loading="lazy"><span>Identity</span></button>
+            <button class="shot" style="--i:2"><img src="assets/smash-2.jpg" alt="Smashflake poster: registration is now online" loading="lazy"><span>Registration</span></button>
+          </div>
+          <div class="did reveal"><p class="label">What I did</p><ul>
+            <li><b>Campaign:</b> announcement, registration call, audience engagement and recap content.</li>
+            <li><b>Sponsors:</b> appreciation graphics and sponsor-focused videos that met each brief.</li>
+            <li><b>Coverage:</b> photographed and filmed on the club's Sony ZV-E10, then edited into reels and recaps.</li>
+          </ul></div>
+          <div class="result reveal"><p class="label">Result</p><p>Two complete campaigns delivered, from announcement to recap.</p></div>
+        </div>
+      </div>
+    </article>
+    <article class="slide project" aria-roledescription="slide" aria-label="Project 04: AYAD'S">
+      <div class="wrap grid-2">
+        <div>
+          <p class="eyebrow pno reveal">Selected work · <b>Project 04</b></p>
+          <p class="kicker reveal" style="margin-top:1.6rem">Brand &amp; product content</p>
+          <h3 class="split">AYAD'S: lifestyle &amp; desk products</h3>
+          <hr class="rule">
+          <div class="meta stagger">
+            <div><p class="label">Role</p><p class="val">Design lead</p></div>
+            <div><p class="label">Since</p><p class="val">Dec 2025</p></div>
+            <div><p class="label">Type</p><p class="val">Online business</p></div>
+            <div><p class="label">Output</p><p class="val">Monthly calendar</p></div>
+          </div>
+          <hr class="rule">
+          <div class="brief reveal"><p class="label">The brief</p><p>Make everyday desk and lifestyle products feel engaging online, and keep the brand's look and voice consistent on every platform.</p></div>
+        </div>
+        <div>
+          <div class="gallery g2" data-group="AYAD'S">
+            <button class="shot" style="--i:0;--ar:4/3"><img src="assets/ayads-1.jpg" alt="AYAD'S logo over a pattern of collectible brand logos" loading="lazy" style="--ar:4/3"><span>Brand</span></button>
+            <button class="shot" style="--i:1;--ar:4/3"><img src="assets/ayads-2.jpg" alt="Die-cast Formula 1 car product photo for AYAD'S" loading="lazy" style="--ar:4/3"><span>Product photo</span></button>
+          </div>
+          <div class="did reveal"><p class="label">What I did</p><ul>
+            <li><b>Direction:</b> lead visual direction for product posts, launch campaigns, banners and ad creatives.</li>
+            <li><b>Planning:</b> plan the monthly content calendar; concepts include setup inspiration, use cases and launch teasers.</li>
+            <li><b>Content development:</b> produce product photography and incorporate audience feedback into future campaigns.</li>
+          </ul></div>
+          <div class="result reveal"><p class="label">Result</p><p>A consistent brand look and voice across all digital platforms, planned month by month.</p></div>
+        </div>
+      </div>
+    </article>
+    <article class="slide project" aria-roledescription="slide" aria-label="Also built: digital and web">
+      <div class="wrap grid-2">
+        <div>
+          <p class="eyebrow pno reveal">Selected work · <b>Also built</b></p>
+          <p class="kicker reveal" style="margin-top:1.6rem">Digital &amp; web</p>
+          <h3 class="split">Ded Notes, DedPad &amp; Linux interface projects</h3>
+          <hr class="rule">
+          <div class="meta stagger">
+            <div><p class="label">Role</p><p class="val">Designer &amp; developer</p></div>
+            <div><p class="label">Type</p><p class="val">Personal</p></div>
+          </div>
+        </div>
+        <div>
+          <div class="did reveal" style="margin-top:0"><p class="label">What I built</p><ul>
+            <li><b>Ded Notes:</b> a multi-device note-taking web app, designed and built front to back with a focus on responsive layout and user experience.</li>
+            <li><b>DedPad:</b> an iPad-oriented note-taking application.</li>
+            <li><b>DedNotch, DedPanel, DedFinder:</b> Linux desktop interface projects: a notch-style enhancement, a desktop panel and a file-management interface.</li>
+          </ul></div>
+          <div class="result reveal"><p class="label">Result</p><p>See the code at <a href="https://github.com/ashiqurankan" target="_blank" rel="noopener">github.com/ashiqurankan</a></p></div>
+        </div>
+      </div>
+    </article>
+  </div>
+  <div class="wrap"><div class="hprog"><i></i></div></div>
+</section>
+
+<!-- PHOTOGRAPHY -->
+<section id="photography">
+  <div class="wrap">
+    <div class="slide-head reveal"><p class="eyebrow">Photography</p><p class="eyebrow">06</p></div>
+    <div class="grid-2">
+      <div class="stick">
+        <h2 class="u split">Personal visual journal</h2>
+        <p class="lede reveal">An ongoing personal series that sharpens the eye I bring to every event shoot: street scenes, architecture, nature, landscapes, birds and everyday details.</p>
+        <hr class="rule" style="margin:2.2rem 0 1.6rem">
+        <div class="meta stagger">
+          <div><p class="label">Handle</p><p class="val">@ankanisded___</p></div>
+          <div><p class="label">Gear</p><p class="val">ZV-E10 · iPhone</p></div>
+          <div><p class="label">Edit</p><p class="val">Adobe Lightroom</p></div>
+          <div><p class="label">Status</p><p class="val">Ongoing</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="gallery g1" data-group="Visual journal">
+          <button class="shot wide"><img src="assets/skyline.jpg" alt="Dhaka skyline at dusk under heavy blue clouds" loading="lazy"><span>Dhaka skyline</span></button>
+        </div>
+        <div class="did reveal"><p class="label">How I shoot</p><ul>
+          <li><b>Composition:</b> cinematic framing, depth of field and careful use of natural light.</li>
+          <li><b>Craft:</b> manual and aperture-priority shooting, exposure control and colour grading in Lightroom.</li>
+          <li><b>Transfer:</b> the same discipline goes into documenting athletes, ceremonies and venues.</li>
+        </ul></div>
+        <div class="result reveal"><p class="label">The collection</p><p>Explore my photography collection at : <a href="https://instagram.com/ankanisded___" target="_blank" rel="noopener">instagram.com/ankanisded___</a></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section id="numbers">
+  <div class="wrap">
+    <div class="slide-head reveal"><p class="eyebrow">Results at a glance</p><p class="eyebrow">07</p></div>
+    <div class="grid-2">
+      <div class="stick">
+        <h2 class="u split">Numbers behind the work</h2>
+        <p class="lede reveal">Highlights across BUIGC, AYAD'S and my independent practice.</p>
+        <p class="note reveal">Behind the numbers: 6+ years of creative practice, and a habit of checking every name, score and spelling before anything is published.</p>
+      </div>
+      <div class="stats stagger">
+        <div class="stat"><b data-count="30" data-pre="~">~30</b><p class="label">Creative team members led</p></div>
+        <div class="stat"><b data-count="10" data-suf="+">10+</b><p class="label">Event campaigns delivered</p></div>
+        <div class="stat"><b data-count="100" data-suf="+">100+</b><p class="label">Creative assets produced</p></div>
+        <div class="stat"><b data-count="20" data-suf="+">20+</b><p class="label">Videos, reels &amp; recaps</p></div>
+        <div class="stat"><b data-count="30" data-pre="~">~30</b><p class="label">Freelance projects</p></div>
+        <div class="stat"><b data-count="15" data-suf="+">15+</b><p class="label">Clients served</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 02 / APPROACH (scrolls sideways) -->
+<section id="approach" class="hsec">
+  <div class="wrap hbar">
+    <p class="eyebrow">08 <span class="sep">·</span> Approach <span class="sep">·</span> <span class="ttl">Overview</span></p>
+    <div class="hctl">
+      <span class="eyebrow hcount"><b>01</b> / 03</span>
+      <button class="hbtn prev" aria-label="Previous">←</button>
+      <button class="hbtn next" aria-label="Next">→</button>
+    </div>
+  </div>
+  <div class="htrack" tabindex="0" aria-label="The creative approach. Scroll sideways to explore.">
+    <div class="slide intro" aria-roledescription="slide" aria-label="Overview">
+      <div class="wrap divider solo reveal">
+        <div>
+          <h2 class="split mixed">The Creative Approach</h2>
+          <p class="lede">From strategy and concept development to execution and delivery, I bring a structured yet adaptable approach to creative communication.</p>
+          <div class="toc">
+            <button data-go="1"><span>01</span>My creative workflow</button>
+            <button data-go="2"><span>02</span>Why work with me</button>
+          </div>
+          <button class="btn solid explore magnetic" data-go="1">Explore my approach <span class="arr">→</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="slide" aria-roledescription="slide" aria-label="My creative workflow">
+      <div class="wrap grid-2">
+      <div>
+        <h2 class="u split">My creative workflow</h2>
+        <p class="lede reveal">From the first brief to the final deliverable, every creative decision has a purpose.</p>
+      </div>
+      <ol class="steps stagger">
+        <li><span class="n">01</span><span class="kicker">Understand</span><p>Understand the objective, audience, communication needs and project requirements.</p></li>
+        <li><span class="n">02</span><span class="kicker">Concept</span><p>Establish the creative direction, visual language, content structure and execution plan.</p></li>
+        <li><span class="n">03</span><span class="kicker">Create</span><p>Translate concepts into compelling visuals, photography, videos and written communication.</p></li>
+        <li><span class="n">04</span><span class="kicker">Check</span><p>Second look at names, spellings in both languages, facts, tone and brand rules.</p></li>
+        <li><span class="n">05</span><span class="kicker">Coordinate</span><p>Work with the creative team, manage deliverables and maintain consistency across outputs.</p></li>
+        <li><span class="n">06</span><span class="kicker">Review &amp; deliver</span><p>Verify content accuracy, visual quality, brand alignment and platform requirements before publication.</p></li>
+      </ol>
+    </div>
+    </div>
+    <div class="slide" aria-roledescription="slide" aria-label="Why work with me">
+      <div class="wrap grid-2">
+      <div>
+        <h2 class="u split">Why work with me</h2>
+        <p class="lede reveal">Because every event, brand and story deserves a digital voice as big as the idea behind it.</p>
+      </div>
+      <ol class="steps why stagger">
+        <li><span class="n">01</span><span class="kicker">I already do this work</span><p>At BUIGC I plan and deliver full campaigns for university sporting events: teasers, registration calls, fixtures, auctions, live match-day updates, results, highlights and sponsor content. I bring that same end-to-end craft to every team I join.</p></li>
+        <li><span class="n">02</span><span class="kicker">The audience is my generation</span><p>I am part of the young audience most brands and events want to reach. I know what they watch, skip and share, and I write for them in both Bangla and English.</p></li>
+        <li><span class="n">03</span><span class="kicker">Sport is part of who I am</span><p>Cadet-college athletics, volunteering at university tournaments and serving as Lead Table Tennis Match Official taught me how events feel from the inside, and why accuracy and fairness matter.</p></li>
+        <li><span class="n">04</span><span class="kicker">Design meets technology</span><p>My Computer Science background means I understand platforms, data and digital products, not just visuals. I track registrations and assets in Google Sheets and build my own web tools.</p></li>
+      </ol>
+    </div>
+    </div>
+  </div>
+  <div class="wrap"><div class="hprog"><i></i></div></div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="words">
+  <div class="wrap">
+    <div class="slide-head reveal"><p class="eyebrow">What others say</p><p class="eyebrow">09</p></div>
+    <h2 class="u split">Words from people I have worked with</h2>
+    <div class="quotes stagger">
+      <figure class="q dark tilt"><span class="mark">“</span>
+        <blockquote>He brings rare creative range and calm execution to everything he touches. Whether building tournament identities from scratch or stepping up as Director, his reliability and visual instincts consistently elevate the entire club.</blockquote>
+        <cite>— Sumaiya Samia, Financial Secretary, BUIGC</cite></figure>
+      <figure class="q light tilt"><span class="mark">“</span>
+        <blockquote>Ankan has been the creative brain behind AYAD'S from day one. Even under tight drop deadlines, he turns raw product photos into sharp, cohesive campaigns that define how our collectibles look and sell.</blockquote>
+        <cite>— Arjo Ayad Khan, Founder, AYAD'S</cite></figure>
+    </div>
+    <p class="note reveal">References available on request.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact" style="border-bottom:0">
+  <div class="wrap">
+    <div class="slide-head reveal"><p class="eyebrow">Contact</p><p class="eyebrow">10</p></div>
+    <div class="grid-2">
+      <div class="stick">
+        <h2 class="split">Let's create something that makes an impact.</h2>
+        <p class="lede reveal">I believe great creative work goes beyond looking good. It communicates, connects people and leaves a lasting impression.</p>
+        <p class="lede reveal">I would welcome the opportunity to bring my experience, perspective and creative energy to your team.</p>
+      </div>
+      <ul class="contact-list stagger">
+        <li><a href="mailto:ashiqurankan@gmail.com" data-copy="ashiqurankan@gmail.com"><span class="label">Email</span><span class="v">ashiqurankan@gmail.com<span class="copied">Copied</span></span><span class="go">→</span></a></li>
+        <li><a href="tel:+8801522118718"><span class="label">Phone</span><span class="v">+880 1522-118718</span><span class="go">→</span></a></li>
+        <li><a href="https://instagram.com/enken.rar" target="_blank" rel="noopener"><span class="label">Personal</span><span class="v">instagram.com/enken.rar</span><span class="go">→</span></a></li>
+        <li><a href="https://instagram.com/ankanisded___" target="_blank" rel="noopener"><span class="label">Photos</span><span class="v">instagram.com/ankanisded___</span><span class="go">→</span></a></li>
+        <li><a href="https://github.com/ashiqurankan" target="_blank" rel="noopener"><span class="label">GitHub</span><span class="v">github.com/ashiqurankan</span><span class="go">→</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="dots" role="navigation" aria-label="Sections"></div>
+
+<footer>
+  <div class="wrap">
+    <p class="eyebrow">Ashiqur Rahman Ankan &nbsp;·&nbsp; Creative Portfolio 2026</p>
+    <a class="eyebrow" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<div class="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <img alt="">
+  <button class="x" aria-label="Close">✕</button>
+  <button class="prev" aria-label="Previous image">←</button>
+  <button class="next" aria-label="Next image">→</button>
+  <p class="eyebrow cap"></p><p class="eyebrow ctr"></p>
+</div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* split headings into masked words */
+  $$('.split').forEach(el => {
+    let i = 0;
+    const walk = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(t => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) { frag.append(' '); return; }
+          const w = document.createElement('span'); w.className = 'w';
+          const s = document.createElement('span'); s.textContent = t; s.style.setProperty('--i', i++);
+          w.append(s); frag.append(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
+    });
+    walk(el);
+  });
+
+  /* stagger indices */
+  $$('.stagger').forEach(g => [...g.children].forEach((c, i) => c.style.setProperty('--i', i)));
+
+  /* reveal on scroll */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    if (e.target.matches('.stats')) countUp(e.target);
+  }), { threshold: .14, rootMargin: '0px 0px -6% 0px' });
+  const watch = () => $$('.reveal,.stagger,.split,.gallery,.rule,h2.u').forEach(el => io.observe(el));
+
+  /* loader */
+  const loader = $('.loader');
+  const start = () => { document.body.classList.remove('loading'); watch(); $('#heroPhoto').classList.add('in'); };
+  if (reduce || sessionStorage.getItem('seen')) { loader.remove(); start(); }
+  else {
+    sessionStorage.setItem('seen', 1);
+    addEventListener('load', () => setTimeout(() => { loader.classList.add('done'); setTimeout(start, 350); setTimeout(() => loader.remove(), 1200); }, 1250));
+  }
+
+  /* count-up */
+  function countUp(box) {
+    $$('[data-count]', box).forEach((b, k) => {
+      const to = +b.dataset.count, pre = b.dataset.pre || '', suf = b.dataset.suf || '';
+      if (reduce) return;
+      const t0 = performance.now() + k * 120, dur = 1600;
+      const tick = now => {
+        const p = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - p, 4);
+        b.textContent = pre + Math.round(to * e) + suf;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+
+  /* rotating highlight on roles */
+  const roles = $$('#roles b'); let r = 0;
+  if (!reduce) setInterval(() => { roles.forEach((x, i) => x.classList.toggle('hot', i === r)); r = (r + 1) % roles.length; }, 1600);
+  else roles[0].classList.add('hot');
+
+  /* scroll-driven: progress, parallax, timeline */
+  const prog = $('.progress');
+  const par = $$('[data-parallax]');
+  const tl = $('.timeline'), fill = tl && $('.fill', tl), tlItems = tl ? $$('li', tl) : [];
+  const frame = () => {
+    const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+    if (!reduce) {
+      par.forEach(img => {
+        const b = img.parentElement.getBoundingClientRect();
+        const c = (b.top + b.height / 2 - innerHeight / 2) / innerHeight;
+        img.style.transform = `translate3d(0,${(-c * 100 * +img.dataset.parallax) - 6}%,0)`;
+      });
+    }
+    if (tl) {
+      const b = tl.getBoundingClientRect(), mid = innerHeight * .6;
+      const p = Math.min(1, Math.max(0, (mid - b.top) / b.height));
+      fill.style.height = (p * 100) + '%';
+      tlItems.forEach(li => li.classList.toggle('lit', li.getBoundingClientRect().top + 20 < mid));
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+
+  /* custom cursor, hero glow, tilt, magnetic */
+  if (fine && !reduce) {
+    const ring = $('.cursor'), dot = $('.cursor-dot');
+    let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+    addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`; });
+    (function loop() { rx += (mx - rx) * .18; ry += (my - ry) * .18; ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`; requestAnimationFrame(loop); })();
+    document.addEventListener('mouseover', e => {
+      const t = e.target;
+      ring.classList.toggle('big', !!t.closest('a,button,.tool,.stat,.q'));
+    });
+    document.addEventListener('mouseleave', () => { ring.style.opacity = dot.style.opacity = 0; });
+    document.addEventListener('mouseenter', () => { ring.style.opacity = dot.style.opacity = 1; });
+
+    const hero = $('.hero');
+    hero.addEventListener('mousemove', e => {
+      const b = hero.getBoundingClientRect();
+      hero.style.setProperty('--mx', ((e.clientX - b.left) / b.width * 100) + '%');
+      hero.style.setProperty('--my', ((e.clientY - b.top) / b.height * 100) + '%');
+    });
+
+    const tiltOn = (el, amt) => {
+      el.addEventListener('mousemove', e => {
+        const b = el.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
+        el.style.transform = `perspective(60rem) rotateY(${x * amt}deg) rotateX(${-y * amt}deg) translateY(-.3rem)`;
+      });
+      el.addEventListener('mouseleave', () => el.style.transform = '');
+    };
+    tiltOn($('#heroPhoto'), 10);
+    $$('.tilt').forEach(el => tiltOn(el, 7));
+
+    $$('.stat').forEach(s => s.addEventListener('mousemove', e => {
+      const b = s.getBoundingClientRect();
+      s.style.setProperty('--x', (e.clientX - b.left) + 'px'); s.style.setProperty('--y', (e.clientY - b.top) + 'px');
+    }));
+
+    $$('.magnetic').forEach(m => {
+      m.addEventListener('mousemove', e => {
+        const b = m.getBoundingClientRect();
+        m.style.transform = `translate(${(e.clientX - b.left - b.width / 2) * .25}px,${(e.clientY - b.top - b.height / 2) * .35}px)`;
+      });
+      m.addEventListener('mouseleave', () => m.style.transform = '');
+    });
+  }
+
+
+  /* sideways sections */
+  $$('.hsec').forEach(sec => {
+    const tr = $('.htrack', sec), slides = $$('.slide', tr), n = slides.length;
+    const cnt = $('.hcount b', sec), prev = $('.hbtn.prev', sec), next = $('.hbtn.next', sec), bar = $('.hprog i', sec), ttl = $('.ttl', sec);
+    const cur = () => Math.round(tr.scrollLeft / tr.clientWidth);
+    const pos = () => (target !== null ? target : cur());
+    let last = -1, target = null, tt;
+    let raf = 0;
+    const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const go = i => {
+      i = Math.max(0, Math.min(n - 1, i));
+      target = i; clearTimeout(tt);
+      update();
+      const from = tr.scrollLeft, to = i * tr.clientWidth, dist = to - from;
+      cancelAnimationFrame(raf);
+      const done = () => { tr.scrollLeft = to; tr.classList.remove('moving'); target = null; update(); };
+      if (reduce || Math.abs(dist) < 2) { tr.classList.add('moving'); done(); return; }
+      tr.classList.add('moving');
+      const dur = Math.min(950, 550 + Math.abs(dist) * .12), t0 = performance.now();
+      const step = now => {
+        const p = Math.min(1, (now - t0) / dur);
+        tr.scrollLeft = from + dist * easeIO(p);
+        if (p < 1) raf = requestAnimationFrame(step); else done();
+      };
+      raf = requestAnimationFrame(step);
+      tt = setTimeout(done, dur + 300);   // safety net if frames are throttled
+    };
+    const update = () => {
+      const max = tr.scrollWidth - tr.clientWidth;
+      if (target !== null && cur() === target) target = null;
+      const i = target !== null ? target : cur();
+      bar.style.width = ((target !== null ? i / Math.max(1, n - 1) : (max > 0 ? tr.scrollLeft / max : 0)) * (1 - 1 / n) + 1 / n) * 100 + '%';
+      if (i === last) return; last = i;
+      cnt.textContent = String(i + 1).padStart(2, '0');
+      prev.disabled = i === 0; next.disabled = i === n - 1;
+      next.classList.toggle('nudge', i === 0 && !reduce);
+      ttl.textContent = slides[i].getAttribute('aria-label');
+      slides.forEach((sl, k) => sl.toggleAttribute('inert', k !== i));
+    };
+    tr.addEventListener('scroll', update, { passive: true });
+    prev.onclick = () => go(pos() - 1);
+    next.onclick = () => go(pos() + 1);
+    $$('[data-go]', sec).forEach(b => b.addEventListener('click', () => go(+b.dataset.go)));
+    addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      if ($('.lb.on') || (e.target.closest && e.target.closest('input,textarea'))) return;
+      const r = sec.getBoundingClientRect();
+      const inView = sec.contains(document.activeElement) || (r.top < innerHeight * .5 && r.bottom > innerHeight * .5);
+      if (!inView) return;
+      e.preventDefault();
+      go(pos() + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+    /* mouse drag to move sideways */
+    let down = false, sx = 0, sl = 0, moved = false;
+    tr.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = false; sx = e.clientX; sl = tr.scrollLeft;
+    });
+    addEventListener('pointermove', e => {
+      if (!down) return;
+      const dx = e.clientX - sx;
+      if (!moved && Math.abs(dx) > 6) { moved = true; tr.classList.add('drag'); }
+      if (moved) tr.scrollLeft = sl - dx;
+    });
+    addEventListener('pointerup', e => {
+      if (!down) return;
+      down = false;
+      if (!moved) return;
+      tr.classList.remove('drag');
+      const dx = e.clientX - sx, base = Math.round(sl / tr.clientWidth);
+      go(Math.abs(dx) > tr.clientWidth * .12 ? base - Math.sign(dx) : base);
+      const kill = ev => { ev.stopPropagation(); ev.preventDefault(); };
+      tr.addEventListener('click', kill, { capture: true, once: true });
+      setTimeout(() => tr.removeEventListener('click', kill, { capture: true }), 50);
+    });
+    let rs;
+    addEventListener('resize', () => {
+      const i = last; clearTimeout(rs);
+      rs = setTimeout(() => { tr.style.scrollBehavior = 'auto'; tr.scrollLeft = i * tr.clientWidth; tr.style.scrollBehavior = ''; }, 60);
+    });
+    update();
+  });
+
+  /* lightbox */
+  const lb = $('.lb'), lbImg = $('img', lb), cap = $('.cap', lb), ctr = $('.ctr', lb);
+  let set = [], idx = 0, opener = null;
+  const show = i => {
+    idx = (i + set.length) % set.length;
+    const im = set[idx];
+    lbImg.src = im.src; lbImg.alt = im.alt;
+    cap.textContent = im.group + ' · ' + im.alt; ctr.textContent = (idx + 1) + ' / ' + set.length;
+  };
+  $$('.gallery').forEach(g => $$('.shot', g).forEach((s, i) => s.addEventListener('click', () => {
+    set = $$('img', g).map(im => ({ src: im.src, alt: im.alt, group: g.dataset.group }));
+    opener = s; show(i); lb.classList.add('on'); $('.x', lb).focus();
+  })));
+  const close = () => { lb.classList.remove('on'); opener && opener.focus(); };
+  $('.x', lb).onclick = close;
+  $('.prev', lb).onclick = () => show(idx - 1);
+  $('.next', lb).onclick = () => show(idx + 1);
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  addEventListener('keydown', e => {
+    if (!lb.classList.contains('on')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowRight') show(idx + 1);
+    if (e.key === 'ArrowLeft') show(idx - 1);
+  });
+
+  /* copy email on click (still opens mail app) */
+  $$('[data-copy]').forEach(a => a.addEventListener('click', () => {
+    navigator.clipboard && navigator.clipboard.writeText(a.dataset.copy).then(() => {
+      const c = $('.copied', a); c.classList.add('on'); setTimeout(() => c.classList.remove('on'), 1600);
+    }).catch(() => {});
+  }));
+
+
+  /* smooth section-to-section glide (desktop) */
+  (() => {
+    const desk = matchMedia('(min-width: 961px)');
+    if (reduce) return;
+    const root = document.documentElement;
+    const secs = $$('main > section');
+    const dots = $('.dots');
+    const names = { about: 'About', experience: 'Experience', skills: 'Skills', toolkit: 'Toolkit', work: 'Selected work', photography: 'Photography', numbers: 'Numbers', approach: 'Approach', words: 'Testimonials', contact: 'Contact' };
+    secs.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.setAttribute('aria-label', 'Go to ' + (names[s.id] || 'Home'));
+      b.innerHTML = '<span>' + (names[s.id] || 'Home') + '</span>';
+      b.addEventListener('click', () => glideTo(i));
+      dots.append(b);
+    });
+    const dotBtns = $$('button', dots);
+    const navH = () => $('nav').offsetHeight;
+    const maxY = () => root.scrollHeight - innerHeight;
+    const stops = () => secs.map((s, i) => i === 0 ? 0 : Math.min(maxY(), s.offsetTop - navH())).concat(maxY());
+    const nearest = () => { const st = stops(), y = scrollY; let k = 0; st.forEach((v, i) => { if (Math.abs(v - y) < Math.abs(st[k] - y)) k = i; }); return k; };
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    let anim = null, animEnd = 0, lastWheel = 0, acc = 0, current = -1;
+
+    const mark = k => {
+      const i = Math.min(k, secs.length - 1);
+      if (i === current) return; current = i;
+      secs.forEach((s, j) => s.classList.toggle('current', j === i));
+      dotBtns.forEach((d, j) => d.classList.toggle('on', j === i));
+    };
+    function glideTo(k) {
+      const st = stops(); k = Math.max(0, Math.min(st.length - 1, k));
+      const from = scrollY, to = st[k], dist = to - from;
+      if (Math.abs(dist) < 2) return;
+      const dur = Math.min(1100, 650 + Math.abs(dist) * .25), t0 = performance.now();
+      cancelAnimationFrame(anim);
+      mark(k);
+      const step = now => {
+        const p = Math.min(1, (now - t0) / dur);
+        window.scrollTo(0, from + dist * ease(p));
+        if (p < 1) anim = requestAnimationFrame(step); else { anim = null; animEnd = performance.now(); }
+      };
+      anim = requestAnimationFrame(step);
+    }
+    const on = () => desk.matches;
+    const apply = () => { root.classList.toggle('glide', on()); if (on()) mark(nearest()); };
+    desk.addEventListener('change', apply); apply();
+
+    addEventListener('wheel', e => {
+      if (!on() || e.ctrlKey || $('.lb.on')) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;            // sideways gestures belong to the sliders
+      e.preventDefault();
+      const now = performance.now(), gap = now - lastWheel; lastWheel = now;
+      if (anim) return;
+      if (now - animEnd < 900 && gap < 140) return;                    // ignore trackpad momentum tail
+      acc += e.deltaY;
+      if (Math.abs(acc) < 24) return;
+      const dir = Math.sign(acc); acc = 0;
+      glideTo(nearest() + dir);
+    }, { passive: false });
+
+    addEventListener('keydown', e => {
+      if (!on() || $('.lb.on') || (e.target.closest && e.target.closest('input,textarea'))) return;
+      const k = e.key; let d = 0;
+      if (k === 'PageDown' || k === 'ArrowDown' || (k === ' ' && !e.shiftKey)) d = 1;
+      if (k === 'PageUp' || k === 'ArrowUp' || (k === ' ' && e.shiftKey)) d = -1;
+      if (k === 'Home') { e.preventDefault(); glideTo(0); return; }
+      if (k === 'End') { e.preventDefault(); glideTo(secs.length); return; }
+      if (!d) return;
+      e.preventDefault();
+      if (!anim) glideTo(nearest() + d);
+    });
+
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || !on()) return;
+      const id = a.getAttribute('href').slice(1);
+      const i = id === 'top' ? 0 : secs.findIndex(s => s.id === id);
+      if (i < 0) return;
+      e.preventDefault(); glideTo(i);
+      history.replaceState(null, '', '#' + id);
+    });
+
+    let rt;
+    addEventListener('scroll', () => { if (!anim && on()) { clearTimeout(rt); rt = setTimeout(() => mark(nearest()), 80); } }, { passive: true });
+    addEventListener('resize', () => { if (on() && !anim) { clearTimeout(rt); rt = setTimeout(() => window.scrollTo(0, stops()[nearest()]), 150); } });
+  })();
+
+  /* mobile menu */
+  const btn = $('.menu-btn'), links = $('#links');
+  btn.addEventListener('click', () => btn.setAttribute('aria-expanded', links.classList.toggle('open')));
+  links.addEventListener('click', e => { if (e.target.tagName === 'A') { links.classList.remove('open'); btn.setAttribute('aria-expanded', false); } });
+
+  /* active nav link */
+  const navLinks = $$('.links a');
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const map = { toolkit: 'skills', numbers: 'photography', words: 'approach' };
+    const id = map[e.target.id] || e.target.id;
+    navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  $$('section[id]').forEach(s => spy.observe(s));
+})();
+</script>
+</body>
+</html>
